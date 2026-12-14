@@ -50,10 +50,14 @@
 ## Progress log
 - 2026-12-14: findings measured; plan written; plan rubber-duck: 1 high (skipped required checks on drafts), fixed in the plan as above.
 - 2026-12-14: fe #646 unblocked by a local normal-tier review (round 2 approved) after its footer was removed by hand.
+- 2026-12-14: two rubber-duck rounds per PR; fixes folded in before push.
+- 2026-12-14: merged harness #20 (35bfcbc; consumers pin 370d450, on main), Seatsnags fe #648 (main) and be #523 (dev). Both review routines updated the same day.
+- Open: compare January 2027 Actions usage against ~$44/month gross (target ~$30 or less).
 
 ## Decision log
 - 2026-12-14 Ikki: fix items 1-4 and skip CI on draft PRs. Full coverage and the 4-core test runner stay (2026-12-01 call).
 - 2026-12-14: no `edited`/label filters on the harness gate: they save little (ubuntu-slim) and an all-skipped run can be the one preview evidence re-runs, leaving harness/evidence stuck.
 - 2026-12-14: Current keys inside HTML comments do not count.
+- 2026-12-14 Ikki: description fixes never use up a review round; the routines count changes-requested commits other than the head.
 - 2026-12-14 Ikki: "make it so that pr that anyone approved originally doesnt need to be reapproved after an edit". A teammate's approval now holds across later commits on every tier, high included, and nobody reviews those commits before the merge. Exceptions: commits that raise the PR to high tier need a new approval; bot approvals carry only on identical changes. Rubber-duck 2026-12-14 found the earlier wording ("the bot still reviews") wrong.
 - 2026-12-14: the review routines' prompt change (re-review a head whose newest harness/review is "... after round N; re-review needed" pending, even with a bot comment) ships the same day the consumer PRs merge, or the reset leaves PRs pending with nobody acting.
