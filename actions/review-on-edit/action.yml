@@ -1,0 +1,23 @@
+name: harness review on edit
+description: On a PR body edit, turn a bot review's round failure on the same head into pending, so the review routine looks again.
+inputs:
+  token:
+    description: Token with statuses:write.
+    default: ${{ github.token }}
+  trusted-creators:
+    description: Comma-separated logins whose round failure may be re-opened.
+    default: github-actions[bot],ikkidev
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 22
+    - run: npm ci --omit=dev
+      shell: bash
+      working-directory: ${{ github.action_path }}/../..
+    - run: node "${{ github.action_path }}/../../bin/review-on-edit.mjs"
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        HARNESS_TRUSTED_CREATORS: ${{ inputs.trusted-creators }}
