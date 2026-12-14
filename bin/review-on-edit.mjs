@@ -14,7 +14,7 @@ function main() {
   if (!repo || !ev) return console.log('ignored: not a body edit');
   const trusted = parseTrusted(process.env.HARNESS_TRUSTED_CREATORS);
   const latest = latestStatus(repo, ev.sha, CONTEXT);
-  const d = decideReset({ latest, trusted, why: ev.why });
+  const d = decideReset({ latest, trusted, why: ev.why, at: ev.at });
   if (!d) return console.log('no bot review asking for changes on this head');
   // A newer verdict posted meanwhile (the next round) wins: read again just before writing.
   const now = latestStatus(repo, ev.sha, CONTEXT);
