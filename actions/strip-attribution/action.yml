@@ -1,0 +1,20 @@
+name: harness strip attribution
+description: Remove an agent attribution footer ("Generated with Claude Code", a session link) from the PR body when the author is listed.
+inputs:
+  token:
+    description: Token with pull-requests:write. The job token's edits trigger no workflow, so this never loops.
+    default: ${{ github.token }}
+  authors:
+    description: Comma-separated PR authors whose footer is removed (a login, or app/<slug> for a GitHub App).
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: 22
+    - run: node "${{ github.action_path }}/../../bin/strip-attribution.mjs"
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        HARNESS_STRIP_AUTHORS: ${{ inputs.authors }}
